@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Законы Ньютона</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="apple-icon">&#x1F34F;</div>
+      <h1>Законы Ньютона</h1>
+      <p class="subtitle">Основы классической механики</p>
+    </div>
+  </header>
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-law="1">I закон</button>
+    <button class="tab-btn" data-law="2">II закон</button>
+    <button class="tab-btn" data-law="3">III закон</button>
+  </nav>
+
+  <main>
+    <!-- Первый закон -->
+    <section class="law-section active" id="law-1">
+      <div class="law-card">
+        <div class="law-number">I</div>
+        <h2>Закон инерции</h2>
+        <blockquote>
+          Тело сохраняет состояние покоя или равномерного прямолинейного
+          движения до тех пор, пока внешние силы не изменят это состояние.
+        </blockquote>
+        <p class="law-explanation">
+          Каждое тело обладает <strong>инерцией</strong> — стремлением
+          сохранять своё состояние движения. Чем больше масса тела, тем
+          труднее изменить его скорость.
+        </p>
+      </div>
+
+      <div class="demo-card">
+        <h3>Демонстрация: скользящий блок</h3>
+        <p class="demo-hint">Нажмите «Толкнуть», чтобы запустить блок.
+          Попробуйте разные типы поверхности.</p>
+        <div class="demo-area" id="demo1-area">
+          <div class="surface" id="surface1"></div>
+          <div class="block" id="block1">&#x1F4E6;</div>
+        </div>
+        <div class="controls">
+          <label>Поверхность:
+            <select id="friction-select">
+              <option value="0">Идеальная (нет трения)</option>
+              <option value="0.3" selected>Дерево (среднее трение)</option>
+              <option value="0.7">Резина (высокое трение)</option>
+            </select>
+          </label>
+          <button class="btn" id="push-btn">Толкнуть &rarr;</button>
+          <button class="btn secondary" id="reset-btn1">Сбросить</button>
+        </div>
+        <p class="demo-result" id="demo1-result"></p>
+      </div>
+    </section>
+
+    <!-- Второй закон -->
+    <section class="law-section" id="law-2">
+      <div class="law-card">
+        <div class="law-number">II</div>
+        <h2>Второй закон Ньютона</h2>
+        <blockquote>
+          Ускорение тела прямо пропорционально приложенной силе и
+          обратно пропорционально массе тела.
+        </blockquote>
+        <div class="formula-box">
+          <span class="formula">F = m &middot; a</span>
+        </div>
+        <p class="law-explanation">
+          Большая сила &rarr; большее ускорение. Большая масса &rarr; меньшее ускорение
+          при той же силе.
+        </p>
+      </div>
+
+      <div class="demo-card">
+        <h3>Калькулятор второго закона</h3>
+        <p class="demo-hint">Задайте два значения — третье вычислится автоматически.
+          Оставьте одно поле пустым.</p>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label>Сила F (Н)</label>
+            <input type="number" id="calc-f" placeholder="?" min="0" step="0.1" />
+          </div>
+          <div class="calc-eq">=</div>
+          <div class="calc-field">
+            <label>Масса m (кг)</label>
+            <input type="number" id="calc-m" placeholder="?" min="0.1" step="0.1" />
+          </div>
+          <div class="calc-dot">&middot;</div>
+          <div class="calc-field">
+            <label>Ускорение a (м/с²)</label>
+            <input type="number" id="calc-a" placeholder="?" min="0" step="0.1" />
+          </div>
+        </div>
+        <button class="btn" id="calc-btn">Вычислить</button>
+        <button class="btn secondary" id="calc-clear">Очистить</button>
+        <p class="demo-result" id="calc-result"></p>
+
+        <div class="bar-demo">
+          <h4>Сравнение ускорений при одинаковой силе F = 10 Н</h4>
+          <div class="bar-row">
+            <span class="bar-label">m = 1 кг</span>
+            <div class="bar-track"><div class="bar" style="width:100%">10 м/с²</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">m = 2 кг</span>
+            <div class="bar-track"><div class="bar" style="width:50%">5 м/с²</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">m = 5 кг</span>
+            <div class="bar-track"><div class="bar" style="width:20%">2 м/с²</div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">m = 10 кг</span>
+            <div class="bar-track"><div class="bar" style="width:10%">1 м/с²</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Третий закон -->
+    <section class="law-section" id="law-3">
+      <div class="law-card">
+        <div class="law-number">III</div>
+        <h2>Закон действия и противодействия</h2>
+        <blockquote>
+          Силы, с которыми два тела действуют друг на друга, равны по
+          модулю и противоположны по направлению.
+        </blockquote>
+        <div class="formula-box">
+          <span class="formula">F&#x2081; = &minus;F&#x2082;</span>
+        </div>
+        <p class="law-explanation">
+          На каждое действие всегда есть равное и противоположное
+          противодействие. Ракета движется вперёд, выбрасывая газы назад.
+        </p>
+      </div>
+
+      <div class="demo-card">
+        <h3>Демонстрация: столкновение тележек</h3>
+        <p class="demo-hint">Нажмите «Запустить» — тележки оттолкнутся.
+          Масса влияет на скорость каждой из них.</p>
+        <div class="demo-area" id="demo3-area">
+          <div class="cart left-cart" id="cart-left">&#x1F6D2; А</div>
+          <div class="spring" id="spring3">&#x7C;&#x2014;&#x7C;</div>
+          <div class="cart right-cart" id="cart-right">B &#x1F6D2;</div>
+        </div>
+        <div class="controls">
+          <label>Масса тележки А (кг):
+            <input type="range" id="mass-a" min="1" max="5" value="2" step="1" />
+            <span id="mass-a-val">2</span>
+          </label>
+          <label>Масса тележки B (кг):
+            <input type="range" id="mass-b" min="1" max="5" value="2" step="1" />
+            <span id="mass-b-val">2</span>
+          </label>
+          <button class="btn" id="launch-btn">Запустить</button>
+          <button class="btn secondary" id="reset-btn3">Сбросить</button>
+        </div>
+        <p class="demo-result" id="demo3-result"></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="examples-section">
+    <h2>Примеры из жизни</h2>
+    <div class="examples-grid">
+      <div class="example-card">
+        <div class="example-icon">&#x1F697;</div>
+        <h4>Ремень безопасности</h4>
+        <p>При резком торможении тело продолжает двигаться вперёд по инерции (I закон).</p>
+      </div>
+      <div class="example-card">
+        <div class="example-icon">&#x26BD;</div>
+        <h4>Удар по мячу</h4>
+        <p>Чем сильнее удар (F), тем больше ускорение мяча. Тяжёлый мяч летит медленнее (II закон).</p>
+      </div>
+      <div class="example-card">
+        <div class="example-icon">&#x1F680;</div>
+        <h4>Реактивная тяга</h4>
+        <p>Ракета выбрасывает газы вниз — газы толкают ракету вверх с равной силой (III закон).</p>
+      </div>
+      <div class="example-card">
+        <div class="example-icon">&#x1F3CA;</div>
+        <h4>Плавание</h4>
+        <p>Пловец отталкивается от воды назад — вода толкает пловца вперёд (III закон).</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Классическая механика &middot; Исаак Ньютон (1643–1727)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
